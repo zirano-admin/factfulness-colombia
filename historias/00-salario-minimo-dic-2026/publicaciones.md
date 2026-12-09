@@ -59,3 +59,8 @@ Texto del post:
 4. Ojo con las cifras de 2026: el DANE registró menos gente con exactamente un mínimo y más por debajo. Expertos discuten si es real o un efecto de cómo la gente responde. Sumados, casi no cambian: 59 de cada 100 en 2025 y 58 en 2026. (imagen 4)
 5. El dato no dice cuánto debe subir el mínimo: unos ven un mínimo alto frente a lo que produce el trabajador típico; otros, trabajo que paga poco. Sí dice a cuántos les toca de cerca la decisión. (imagen 5)
 6. Fuente: DANE, GEIH, enero-octubre de 2025. Datos, método y correcciones: github.com/zirano-admin/factfulness-colombia
+
+## Video (`piezas/video-salario-minimo.mp4`)
+
+- **X:** adjuntarlo al primer mensaje del hilo del jueves.
+- **LinkedIn:** un post no lleva PDF y video a la vez. Publicar el carrusel el jueves 17 y el video el viernes 18 como segundo post, con el texto: "El dato del jueves en 56 segundos: unas 6 de cada 10 personas que trabajan en Colombia ganan un salario mínimo o menos. Fuente: DANE."
