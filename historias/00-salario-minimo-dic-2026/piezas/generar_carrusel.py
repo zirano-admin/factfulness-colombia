@@ -16,7 +16,7 @@ p b{{color:{INK}}}
 .big{{font-size:220px;font-weight:800;color:{BLUE};line-height:1;letter-spacing:-.03em}}
 svg text{{font-family:Inter,sans-serif}}
 """
-def foot(n,tot): return f'<div class="ft"><span>Factfulness Colombia</span><span>{n} / {tot}</span></div>'
+def foot(n,tot): return f'<div class="ft"><span>Colombia en Datos</span><span>{n} / {tot}</span></div>'
 T=6
 slides=[]
 # 1 portada

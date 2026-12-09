@@ -12,7 +12,7 @@ Texto del post:
 >
 > Vote sin buscar el dato. El jueves publicamos la cifra del DANE y la comparamos con lo que respondimos aquí.
 >
-> #FactfulnessColombia #SalarioMínimo
+> #ColombiaEnDatos #SalarioMínimo
 
 Encuesta (pregunta de máximo 140 caracteres, opciones de máximo 30, duración 3 días):
 
@@ -49,7 +49,7 @@ Texto del post:
 >
 > Fuente: DANE, Gran Encuesta Integrada de Hogares, enero-octubre de 2025. Datos y método: github.com/zirano-admin/factfulness-colombia
 >
-> #FactfulnessColombia #SalarioMínimo
+> #ColombiaEnDatos #SalarioMínimo
 
 ### X (hilo, con las imágenes PNG del carrusel)
 
