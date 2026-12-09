@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,sans-serif;color:#191919}
+.sc{position:absolute;inset:0;padding:330px 90px 0;opacity:0}
+.k{font-size:34px;font-weight:600;color:#257de0;letter-spacing:.03em;text-transform:uppercase;margin-bottom:36px}
+h1{font-size:84px;line-height:1.12;font-weight:750;letter-spacing:-.01em}
+h2{font-size:68px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+p{font-size:44px;line-height:1.4;color:#5c5c5c;margin-top:40px}
+p b{color:#191919}
+.big{font-size:300px;font-weight:800;color:#257de0;line-height:1;letter-spacing:-.03em}
+.brand{position:absolute;left:90px;right:90px;bottom:110px;display:flex;justify-content:space-between;font-size:32px;color:#5c5c5c;border-top:3px solid #e6e6e6;padding-top:28px}
+.prog{position:absolute;left:0;top:0;height:10px;background:#257de0}
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:40px 30px;margin-top:80px}
+.person svg{width:150px;height:210px}
+.row{display:flex;align-items:center;margin:34px 0}
+.row .l{width:400px;flex-shrink:0;font-size:38px}
+.row .b{height:110px;border-radius:6px}
+.row .v{font-size:46px;font-weight:700;margin-left:18px}
+</style>
+<body>
+<div class="prog" id="prog"></div>
+
+<div class="sc" id="s1"><div class="k">Se negocia el salario mínimo</div>
+<h1>De cada 10 personas que trabajan en Colombia, ¿cuántas ganan un salario mínimo o menos?</h1>
+<p>Piénselo antes de seguir.</p></div>
+
+<div class="sc" id="s2"><div class="k">La respuesta, según el DANE</div>
+<div class="big" id="cnt">0</div><h1 style="margin-top:20px">de cada 10</h1>
+<div class="people" id="people"></div></div>
+
+<div class="sc" id="s3"><div class="k">Cómo se reparte el ingreso</div>
+<h2>De cada 100 personas que trabajan:</h2>
+<div id="bars" style="margin-top:70px"></div>
+<p style="font-size:36px">Ingreso por el trabajo principal, enero a octubre de 2025.</p></div>
+
+<div class="sc" id="s4"><div class="k">Quiénes ganan menos del mínimo</div>
+<h2>6 de cada 10 trabajan por su cuenta</h2>
+<div style="display:flex;margin-top:100px;height:170px"><div id="ind" style="background:#257de0;border-radius:6px;height:100%"></div><div style="width:6px"></div><div id="asa" style="background:#c9c9c9;border-radius:6px;height:100%"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:24px"><div><div style="font-size:96px;font-weight:800;color:#257de0">63</div><div style="font-size:40px">por su cuenta</div></div><div style="text-align:right"><div style="font-size:96px;font-weight:800;color:#5c5c5c">37</div><div style="font-size:40px">asalariados</div></div></div>
+<p>Su ingreso no lo fija el decreto: depende de lo que vendan o cobren.</p></div>
+
+<div class="sc" id="s5"><div class="k">Ojo con las cifras de 2026</div>
+<h2>Las cifras de 2026 están en debate, pero la suma casi no cambia</h2>
+<div style="margin-top:80px;font-size:44px;font-weight:700">2025</div>
+<div style="display:flex;align-items:center;margin-top:16px"><div id="a1" style="height:120px;background:#257de0;border-radius:6px"></div><div style="width:6px"></div><div id="b1" style="height:120px;background:#9cc3f0;border-radius:6px"></div><div id="t1" style="font-size:52px;font-weight:800;margin-left:24px">59</div></div>
+<div style="margin-top:56px;font-size:44px;font-weight:700">2026</div>
+<div style="display:flex;align-items:center;margin-top:16px"><div id="a2" style="height:120px;background:#257de0;border-radius:6px"></div><div style="width:6px"></div><div id="b2" style="height:120px;background:#9cc3f0;border-radius:6px"></div><div id="t2" style="font-size:52px;font-weight:800;margin-left:24px">58</div></div>
+<p style="font-size:38px"><span style="color:#257de0">■</span> Menos de un mínimo &nbsp; <span style="color:#9cc3f0">■</span> Exactamente un mínimo</p></div>
+
+<div class="sc" id="s6"><div class="k">Qué dice el dato y qué no</div>
+<h2>El dato no dice cuánto debe subir el mínimo</h2>
+<p id="r1"><b>Para unos,</b> el mínimo está alto frente a lo que produce el trabajador típico.</p>
+<p id="r2"><b>Para otros,</b> el trabajo en Colombia paga poco.</p>
+<p id="r3">Lo que sí muestra: <b>a cuántas personas les toca de cerca la decisión.</b></p></div>
+
+<div class="sc" id="s7"><div class="k">Fuente</div>
+<h2>DANE, Gran Encuesta Integrada de Hogares, enero a octubre de 2025</h2>
+<p>Datos, método y correcciones:<br><b>github.com/zirano-admin/factfulness-colombia</b></p>
+<p>Cada lunes, una pregunta. Cada jueves, el dato.</p></div>
+
+<div class="brand"><span>Factfulness Colombia</span><span>Datos del DANE</span></div>
+
+<script>
+const SCENES=[["s1",0,6],["s2",6,15],["s3",15,25],["s4",25,33],["s5",33,42],["s6",42,51],["s7",51,56]];
+const TOTAL=56;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const PERSON=f=>`<div class="person"><svg viewBox="0 0 60 84"><circle cx="30" cy="16" r="14" fill="${f}"/><path d="M6 84 V52 a24 24 0 0 1 48 0 V84 Z" fill="${f}"/></svg></div>`;
+const rows=[["Menos de 1 mínimo",48.9,"#257de0"],["1 mínimo",10.3,"#257de0"],["Más de 1 a 2",26.1,"#c9c9c9"],["Más de 2 a 3",6.8,"#c9c9c9"],["Más de 3",6.7,"#c9c9c9"]];
+document.getElementById("bars").innerHTML=rows.map((r,i)=>`<div class="row"><div class="l">${r[0]}</div><div class="b" id="bar${i}" style="background:${r[2]};width:0"></div><div class="v" id="val${i}"></div></div>`).join("");
+window.render=function(t){
+  document.getElementById("prog").style.width=(t/TOTAL*1080)+"px";
+  for(const [id,a,b] of SCENES){
+    const el=document.getElementById(id);
+    const o=Math.min(ease((t-a)/0.5),1-ease((t-(b-0.4))/0.4));
+    el.style.opacity=Math.max(0,o);
+    el.style.transform=`translateY(${(1-ease((t-a)/0.6))*40}px)`;
+  }
+  // s2
+  const n=Math.round(6*ease((t-6.8)/2.2)); document.getElementById("cnt").textContent=n;
+  let h=""; for(let i=0;i<10;i++) h+=PERSON(i<n?"#257de0":"#e3e3e3"); document.getElementById("people").innerHTML=h;
+  // s3
+  rows.forEach((r,i)=>{const k=ease((t-16-i*0.5)/1.2);document.getElementById("bar"+i).style.width=(r[1]/48.9*480*k)+"px";document.getElementById("val"+i).textContent=k>0.05?(r[1]*k).toFixed(1).replace(".",","):"";});
+  // s4
+  const k4=ease((t-26)/1.4); document.getElementById("ind").style.width=(894*0.635*k4)+"px"; document.getElementById("asa").style.width=(894*0.365*k4)+"px";
+  // s5
+  const sc=11; const k5=ease((t-35)/1.4), k6=ease((t-36.4)/1.2);
+  document.getElementById("a1").style.width=(48.9*sc*k5)+"px";document.getElementById("b1").style.width=(10.3*sc*k6)+"px";
+  document.getElementById("a2").style.width=(53.4*sc*k5)+"px";document.getElementById("b2").style.width=(4.8*sc*k6)+"px";
+  document.getElementById("t1").style.opacity=k6;document.getElementById("t2").style.opacity=k6;
+  // s6
+  [["r1",43.5],["r2",46],["r3",48]].forEach(([id,s])=>{document.getElementById(id).style.opacity=ease((t-s)/0.6)});
+};
+render(0);
+</script>
+</body></html>
